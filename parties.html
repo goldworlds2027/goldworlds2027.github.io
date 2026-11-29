@@ -77,7 +77,7 @@ h1 .caps{display:block;margin-top:10px;font:600 clamp(17px,3.6vw,24px)/1.2 Cinze
 .note{margin:42px auto 0;max-width:560px;text-align:center;color:var(--muted);font:italic 500 19px/1.5 "Cormorant Garamond",serif}
 .note b{font-style:normal;margin-bottom:0;font-family:"Great Vibes",cursive;font-weight:400;font-size:30px;color:#ffe9b0;display:block;margin-bottom:4px}
 
-#sparkle{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#sparkle{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:0;pointer-events:none;contain:strict}
 .wrap{position:relative;z-index:1}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
@@ -140,22 +140,31 @@ h1 .caps{display:block;margin-top:10px;font:600 clamp(17px,3.6vw,24px)/1.2 Cinze
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 
-// jemné třpytky v pozadí: zlaté body se pomalu rozsvěcují a zhasínají, některé dostanou čtyřcípou hvězdičku
+// gold sparkles in the background – light on phones: sprites drawn once (no blur per frame),
+// canvas sized to the large viewport so the mobile address bar does not trigger a re-layout
 (()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-const c=document.getElementById("sparkle"),x=c.getContext("2d");let W,H,dpr,P=[];
-function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
- const n=Math.round(Math.min(90,W*H/14000));P=Array.from({length:n},()=>mk(true))}
-function mk(any){return{x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.4,t:any?Math.random()*6:0,d:3+Math.random()*5,star:Math.random()<.22,dy:-(2+Math.random()*6)}}
+const c=document.getElementById("sparkle"),x=c.getContext("2d");
+const mobile=matchMedia("(max-width:760px)").matches||matchMedia("(pointer:coarse)").matches;
+const dpr=Math.min(devicePixelRatio||1,mobile?1.5:2);
+// sprites: glowing dot and a four-point star, rendered once
+const sprite=(R,draw)=>{const s=document.createElement("canvas");s.width=s.height=Math.ceil(R*2*dpr);const g=s.getContext("2d");g.scale(dpr,dpr);draw(g,R);return s};
+const DOT=sprite(8,(g,R)=>{const r=g.createRadialGradient(R,R,0,R,R,R);r.addColorStop(0,"rgba(255,240,200,1)");r.addColorStop(.18,"rgba(243,217,145,.95)");r.addColorStop(.45,"rgba(243,217,145,.25)");r.addColorStop(1,"rgba(243,217,145,0)");g.fillStyle=r;g.fillRect(0,0,R*2,R*2)});
+const STAR=sprite(14,(g,R)=>{g.strokeStyle="rgba(255,233,176,.75)";g.lineWidth=.8;g.beginPath();g.moveTo(1,R);g.lineTo(R*2-1,R);g.moveTo(R,1);g.lineTo(R,R*2-1);g.stroke();g.drawImage(DOT,R-5,R-5,10,10)});
+let W=0,H=0,P=[];
+function size(){const w=innerWidth,h=Math.max(innerHeight,document.documentElement.clientHeight,screen.height||0);
+ if(w===W&&Math.abs(h-H)<200)return;                  // ignore address-bar show/hide on phones
+ const sx=W?w/W:1,sy=H?h/H:1;W=w;H=h;
+ c.style.height=H+"px";c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0);
+ const n=Math.round(Math.min(mobile?32:80,W*H/(mobile?16000:14000)));
+ P.forEach(p=>{p.x*=sx;p.y*=sy});while(P.length<n)P.push(mk(true));P.length=n}
+function mk(any){return{x:Math.random()*W,y:Math.random()*H,s:.6+Math.random()*.9,t:any?Math.random()*6:0,d:3+Math.random()*5,star:Math.random()<.22,dy:-(2+Math.random()*6)}}
 let last=performance.now();
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;x.clearRect(0,0,W,H);
- for(const p of P){p.t+=dt;p.y+=p.dy*dt;if(p.t>p.d){Object.assign(p,mk(false))}
-  const a=Math.sin(Math.PI*p.t/p.d)**2;
-  x.globalAlpha=a*.85;x.fillStyle="#f3d991";x.shadowColor="rgba(243,217,145,.9)";x.shadowBlur=6;
-  x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
-  if(p.star&&a>.3){const L=p.r*5*a;x.globalAlpha=a*.6;x.shadowBlur=0;x.strokeStyle="#ffe9b0";x.lineWidth=.7;
-   x.beginPath();x.moveTo(p.x-L,p.y);x.lineTo(p.x+L,p.y);x.moveTo(p.x,p.y-L);x.lineTo(p.x,p.y+L);x.stroke()}}
+ for(const p of P){p.t+=dt;p.y+=p.dy*dt;if(p.t>p.d)Object.assign(p,mk(false));
+  const a=Math.sin(Math.PI*p.t/p.d)**2;if(a<.02)continue;x.globalAlpha=a*.9;
+  if(p.star&&a>.3){const L=14*p.s*(.6+a*.6);x.drawImage(STAR,p.x-L,p.y-L,L*2,L*2)}else{const L=8*p.s;x.drawImage(DOT,p.x-L,p.y-L,L*2,L*2)}}
  x.globalAlpha=1;requestAnimationFrame(frame)}
-size();addEventListener("resize",size);requestAnimationFrame(frame)})();
+size();addEventListener("resize",size,{passive:true});requestAnimationFrame(frame)})();
 </script>
 </body>
 </html>
