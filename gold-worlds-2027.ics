@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:goldworlds2027-worlds@goldworlds2027.github.io
-DTSTAMP:20261129T204809Z
+DTSTAMP:20261129T205117Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20271202
 DTEND;VALUE=DATE:20271206
@@ -16,9 +16,7 @@ GEO:48.141648;16.481755
 X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="Möhringgasse 2-4\n2320 Sc
  hwechat\nAustria";X-APPLE-RADIUS=120;X-TITLE="Multiversum Schwechat":geo:4
  8.141648,16.481755
-DESCRIPTION:See you on the dance floor! 🎉💃🌹\n\nTheme Parties every
-  night after the competition 🎊\nAll info: https://goldworlds2027.github
- .io
+DESCRIPTION:See you on the dance floor! 🎉💃🌹
 URL:https://goldworlds2027.github.io
 BEGIN:VALARM
 ACTION:DISPLAY
