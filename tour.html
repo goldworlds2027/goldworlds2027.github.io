@@ -149,10 +149,12 @@ a.book:hover{box-shadow:0 0 0 1px var(--gold-hi),inset 0 0 0 5px rgba(8,4,5,.9),
 button.book{width:100%;border:0;cursor:pointer;font-family:Cinzel,serif}
 button.book:hover{box-shadow:0 0 0 1px var(--gold-hi),inset 0 0 0 5px rgba(8,4,5,.9),inset 0 0 0 6px rgba(243,217,145,.45),0 12px 30px rgba(0,0,0,.5)}
 button.book .arr{font-size:22px;line-height:1}
-#bk{width:min(calc(100% - 24px),560px);max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:18px;color:var(--cream);overflow:auto;
+#bk{width:min(calc(100% - 24px),560px);max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:18px;color:var(--cream);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
  background:radial-gradient(120% 60% at 50% 0%,rgba(212,37,63,.35),rgba(30,4,9,.98) 60%),#14040a;
  box-shadow:0 0 0 1px var(--gold),inset 0 0 0 5px rgba(20,3,7,.85),inset 0 0 0 6px rgba(217,178,92,.35),0 30px 80px rgba(0,0,0,.7)}
-#bk::backdrop{background:rgba(5,0,2,.72);backdrop-filter:blur(3px)}
+#bk::backdrop{background:rgba(5,0,2,.86)}
+body.modal{overflow:hidden}
+body.modal #flakes{display:none}
 #bk[open]{animation:bk-in .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes bk-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
 .bk-in{padding:26px 24px 24px}
@@ -354,9 +356,10 @@ fieldset.fld{border:0}
       paint();upd()}).catch(()=>{})};
     const upd=()=>{sum.textContent="€"+total().toLocaleString("en");paint()};
     form.addEventListener("input",upd);upd();
-    document.getElementById("bk-open").addEventListener("click",()=>{dlg.showModal();load()});
+    document.getElementById("bk-open").addEventListener("click",()=>{document.body.classList.add("modal");dlg.showModal();load()});
     dlg.querySelectorAll("[data-close]").forEach(x=>x.addEventListener("click",()=>dlg.close()));
     dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+    dlg.addEventListener("close",()=>document.body.classList.remove("modal"));
     form.addEventListener("submit",async e=>{
       e.preventDefault();msg.className="bk-msg";msg.textContent="";
       const bad=(t,el)=>{msg.className="bk-msg err";msg.textContent=t;if(el)el.focus()};
@@ -397,7 +400,7 @@ fieldset.fld{border:0}
     function size(){d=Math.min(devicePixelRatio||1,innerWidth<700?1.5:2);W=cv.width=cv.clientWidth*d;H=cv.height=cv.clientHeight*d}
     size();addEventListener("resize",size);
     for(let i=0;i<n;i++)P.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2,s:.0005+Math.random()*.0014,w:Math.random()*6.28,g:Math.random()<.3});
-    function loop(t){if(!on)return;requestAnimationFrame(loop);if(paused||document.hidden)return;
+    function loop(t){if(!on)return;requestAnimationFrame(loop);if(paused||document.hidden||document.body.classList.contains("modal"))return;
       const k=last?Math.min((t-last)/16.7,3):1;last=t;   // same speed at 60/120 Hz and after a dropped frame
       cx.clearRect(0,0,W,H);cx.globalAlpha=alpha;
       for(const p of P){p.y+=p.s*k;p.w+=.015*k;if(p.y>1.02){p.y=-.02;p.x=Math.random()}
