@@ -476,6 +476,22 @@ a.btn:active{transform:scale(.985)!important}
 .cal span{width:100%;text-align:center;color:var(--muted)}
 .cal a{color:#fff3d4;text-decoration:none;padding:11px 16px;border-radius:999px;box-shadow:0 0 0 1px var(--line);background:rgba(20,4,8,.55)}
 .cal a:hover{color:var(--gold-bright);box-shadow:0 0 0 1px var(--gold-bright)}
+/* regrouped tiles (Dec 2026): compact coming-soon tiles and hotel cards */
+#fun-links{display:flex;flex-direction:column;gap:14px}
+#travel-links{margin-top:0!important}
+#hotels{margin-top:14px}
+@media(max-width:600px){#fun-links{gap:12px}#hotels{margin-top:12px}}
+.btn.off.mini{min-height:50px!important;padding:7px 12px!important;opacity:.7!important}
+.btn.off.mini small{display:none}
+.btn.off.mini .ic{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:14px!important}
+.btn.off.mini .tx strong{font-size:14px!important}
+.hotel .hfacts{margin:6px 0 12px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.hcode{margin:-4px 0 12px}
+.hcode summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;padding:6px 0;font:600 10.5px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c586}
+.hcode summary::-webkit-details-marker{display:none}
+.hcode summary::after{content:"›";font-size:15px;line-height:1;transition:transform .25s}
+.hcode[open] summary::after{transform:rotate(90deg)}
+.hcode .code{margin:6px 0 0!important}
 </style>
 </head>
 <body>
@@ -517,9 +533,12 @@ a.btn:active{transform:scale(.985)!important}
     <div class="section-label group-label" data-t="explore"></div>
     <div id="main-links"></div>
 
+    <div class="section-label group-label" data-t="beyond"></div>
+    <div id="fun-links"></div>
+
     <div class="section-label group-label" data-t="stay"></div>
-    <div id="hotels"></div>
     <div id="travel-links"></div>
+    <div id="hotels"></div>
 
     <div class="section-label group-label" data-t="more"></div>
     <div id="more-links"></div>
@@ -536,24 +555,24 @@ a.btn:active{transform:scale(.985)!important}
 <script>
 const T = {
   en:{sub:"Line Dance World Championship",dates:"2 – 5 December 2027",days:"days",hours:"hours",mins:"minutes",secs:"seconds",
-      countdown:"The Grand Countdown",cal:"Add to calendar",tagline:"Let the grand celebration begin.",explore:"Explore the Event",
-      stay:"Stay & Travel",more:"More",soon:"Coming soon",code:"Booking code",copy:"Copy",copied:"Copied ✓",book:"Book now",
+      countdown:"The Grand Countdown",cal:"Add to calendar",tagline:"Let the grand celebration begin.",explore:"The Championship",beyond:"Beyond the Dance Floor",showcode:"Booking code",
+      stay:"Travel & Stay",more:"Stay in Touch",soon:"Coming soon",code:"Booking code",copy:"Copy",copied:"Copied ✓",book:"Book now",
       airport:"from Vienna Airport",venue:"to the venue",breakfast:"Breakfast included",
       website:["Gold Worlds Website","Registration, schedule, rules & news"],registration:["Registration","Dancers & tickets"],
       travel:["Getting there","Multiversum Schwechat · by plane, S-Bahn or car"],shuttle:["Hotel ↔ venue shuttle","Transport information"],tour:["Worlds Sightseeing Tour","Discover Vienna with us"],parties:["Theme Parties","Three nights · three themes"],
       song:["Official song","Listen & learn the dance"],email:["Contact us","Any questions? We got u!"],
       footer:"See you on the dance floor!"},
   de:{sub:"Line Dance Weltmeisterschaft",dates:"2. – 5. Dezember 2027",days:"Tage",hours:"Std.",mins:"Min.",secs:"Sek.",
-      countdown:"Der große Countdown",cal:"Zum Kalender hinzufügen",tagline:"Das große Fest kann beginnen.",explore:"Entdecke die Veranstaltung",
-      stay:"Hotels & Anreise",more:"Mehr",soon:"Demnächst",code:"Buchungscode",copy:"Kopieren",copied:"Kopiert ✓",book:"Jetzt buchen",
+      countdown:"Der große Countdown",cal:"Zum Kalender hinzufügen",tagline:"Das große Fest kann beginnen.",explore:"Die Weltmeisterschaft",beyond:"Abseits der Tanzfläche",showcode:"Buchungscode",
+      stay:"Anreise & Hotels",more:"Bleib in Kontakt",soon:"Demnächst",code:"Buchungscode",copy:"Kopieren",copied:"Kopiert ✓",book:"Jetzt buchen",
       airport:"vom Flughafen Wien",venue:"zum Veranstaltungsort",breakfast:"Frühstück inklusive",
       website:["Gold Worlds Website","Anmeldung, Zeitplan, Regeln & News"],registration:["Anmeldung","Tänzer & Tickets"],
       travel:["Anreise","Multiversum Schwechat · Flugzeug, S-Bahn oder Auto"],shuttle:["Shuttle Hotel ↔ Halle","Transportinformationen"],tour:["Worlds Sightseeing Tour","Wien mit uns entdecken"],parties:["Themenpartys","Drei Abende · drei Themen"],
       song:["Offizieller Song","Anhören & Tanz lernen"],email:["Kontakt","Fragen? Schreib den Veranstaltern"],
       footer:"Wir sehen uns auf der Tanzfläche!"},
   cs:{sub:"Mistrovství světa v line dance",dates:"2. – 5. prosince 2027",days:"dní",hours:"hod.",mins:"min.",secs:"sek.",
-      countdown:"Odpočet do zahájení",cal:"Přidat do kalendáře",tagline:"Oslava tance může začít.",explore:"Prozkoumejte událost",
-      stay:"Ubytování a doprava",more:"Další",soon:"Již brzy",code:"Rezervační kód",copy:"Kopírovat",copied:"Zkopírováno ✓",book:"Rezervovat",
+      countdown:"Odpočet do zahájení",cal:"Přidat do kalendáře",tagline:"Oslava tance může začít.",explore:"Mistrovství",beyond:"Mimo parket",showcode:"Rezervační kód",
+      stay:"Doprava a ubytování",more:"Zůstaňte v kontaktu",soon:"Již brzy",code:"Rezervační kód",copy:"Kopírovat",copied:"Zkopírováno ✓",book:"Rezervovat",
       airport:"od letiště Vídeň",venue:"na místo konání",breakfast:"Snídaně v ceně",
       website:["Gold Worlds Website","Registrace, program, pravidla a novinky"],registration:["Registrace","Tanečníci a vstupenky"],
       travel:["Jak se k nám dostat","Multiversum Schwechat · letadlem, S-Bahn nebo autem"],shuttle:["Kyvadlová doprava hotel ↔ hala","Informace o dopravě"],tour:["Worlds Sightseeing Tour","Poznejte s námi Vídeň"],parties:["Tematické párty","Tři večery · tři témata"],
@@ -573,7 +592,7 @@ function btn(k,icon,cls=""){
   const inner=`<span class="ic" aria-hidden="true">${icon}</span><span class="tx"><strong>${esc(title)}</strong><small>${esc(sub)}</small></span>`;
   return h
     ? `<a class="btn ${cls}" href="${esc(h)}" ${h.startsWith("http")?'target="_blank" rel="noopener"':""}>${inner}<span class="arr" aria-hidden="true">›</span></a>`
-    : `<div class="btn off ${cls}" aria-disabled="true">${inner}<span class="soon">${esc(t.soon)}</span></div>`;
+    : `<div class="btn off mini ${cls}" aria-disabled="true">${inner}<span class="soon">${esc(t.soon)}</span></div>`;
 }
 function socialBtn(k,label,icon){
   const h=href(k);
@@ -584,17 +603,18 @@ function render(){
   const t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t[el.dataset.t]);
 
-  document.getElementById("main-links").innerHTML=btn("website","✦","primary")+btn("tour","✧")+btn("parties","♛");
+  document.getElementById("main-links").innerHTML=btn("website","✦","primary")+btn("song","♫");
+  document.getElementById("fun-links").innerHTML=btn("tour","✧")+btn("parties","♛");
   document.getElementById("hotels").innerHTML=HOTELS.map(h=>{
     const link=href(h.key);
     return `<section class="hotel"><h3>${esc(h.name)}</h3>
-      <ul><li>${h.airport} ${esc(t.airport)}</li><li>${h.venue} ${esc(t.venue)}</li><li>${esc(t.breakfast)}</li></ul>
-      <div class="code"><span>${esc(t.code)}: <b>${esc(CODES[h.key])}</b></span><button data-copy="${esc(CODES[h.key])}">${esc(t.copy)}</button></div>
+      <p class="hfacts">${h.airport} ${esc(t.airport)} · ${h.venue} ${esc(t.venue)} · ${esc(t.breakfast)}</p>
+      <details class="hcode"><summary>${esc(t.showcode)}</summary><div class="code"><span>${esc(t.code)}: <b>${esc(CODES[h.key])}</b></span><button data-copy="${esc(CODES[h.key])}">${esc(t.copy)}</button></div></details>
       ${link?`<a class="btn primary" href="${esc(link)}" ${link.startsWith("http")?'target="_blank" rel="noopener"':""}><span class="ic" aria-hidden="true">⌂</span><span class="tx"><strong>${esc(t.book)}</strong></span><span class="arr">›</span></a>`
       :`<div class="btn off"><span class="ic" aria-hidden="true">⌂</span><span class="tx"><strong>${esc(t.book)}</strong></span><span class="soon">${esc(t.soon)}</span></div>`}</section>`;
   }).join("");
   document.getElementById("travel-links").innerHTML=btn("travel","➚")+btn("shuttle","↔");
-  document.getElementById("more-links").innerHTML=btn("song","♫")+btn("email","✉");
+  document.getElementById("more-links").innerHTML=btn("email","✉");
   document.getElementById("social").innerHTML=socialBtn("facebook","Facebook","f")+socialBtn("instagram","Instagram","◎");
   tick();
 }
