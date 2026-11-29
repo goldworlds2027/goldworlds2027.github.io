@@ -164,5 +164,6 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;x.clearRect(
  x.globalAlpha=1;requestAnimationFrame(frame)}
 size();addEventListener("resize",size,{passive:true});requestAnimationFrame(frame)})();
 </script>
+<script src="stats.js" defer></script>
 </body>
 </html>
