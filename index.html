@@ -32,7 +32,7 @@ const LINKS = {
   website: "https://www.gold-worlds.com/home", registration: "", heinhotel: "https://onepagebooking.com/hein", reinisch: "https://www.dasreinisch.at/linedance-wm/",
   travel: "travel.html", shuttle: "", tour: "tour.html", parties: "parties.html", song: "", facebook: "", instagram: "", email: "contact.html"
 };
-const CODES = { heinhotel: "Linedance WM", reinisch: "Linedance" };
+const CODES = { heinhotel: "Linedance27", reinisch: "Linedance" };
 </script>
 <style>
 :root{
@@ -486,6 +486,10 @@ a.btn:active{transform:scale(.985)!important}
 .btn.off.mini .ic{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:14px!important}
 .btn.off.mini .tx strong{font-size:14px!important}
 .hotel .hfacts{margin:6px 0 12px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.hotel button.code{width:100%;font:inherit;text-align:left;cursor:pointer;background:rgba(10,2,4,.45)}
+.hotel button.code:hover,.hotel button.code:focus-visible{border-color:rgba(243,217,145,.7)!important}
+.hotel .code .cp{flex:none;background:var(--fl-gold-text,var(--gold));color:#1a0f08;border-radius:6px;padding:9px 14px;font:700 11px Cinzel,serif;letter-spacing:.06em}
+.hotel .code.ok .cp{background:#f3d991}
 .hcode{margin:-4px 0 12px}
 .hcode summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;padding:6px 0;font:600 10.5px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c586}
 .hcode summary::-webkit-details-marker{display:none}
@@ -609,7 +613,7 @@ function render(){
     const link=href(h.key);
     return `<section class="hotel"><h3>${esc(h.name)}</h3>
       <p class="hfacts">${h.airport} ${esc(t.airport)} · ${h.venue} ${esc(t.venue)} · ${esc(t.breakfast)}</p>
-      <details class="hcode"><summary>${esc(t.showcode)}</summary><div class="code"><span>${esc(t.code)}: <b>${esc(CODES[h.key])}</b></span><button data-copy="${esc(CODES[h.key])}">${esc(t.copy)}</button></div></details>
+      <button type="button" class="code" data-copy="${esc(CODES[h.key])}" aria-label="${esc(t.copy)} ${esc(t.code)} ${esc(CODES[h.key])}"><span>${esc(t.code)}: <b>${esc(CODES[h.key])}</b></span><span class="cp">${esc(t.copy)}</span></button>
       ${link?`<a class="btn primary" href="${esc(link)}" ${link.startsWith("http")?'target="_blank" rel="noopener"':""}><span class="ic" aria-hidden="true">⌂</span><span class="tx"><strong>${esc(t.book)}</strong></span><span class="arr">›</span></a>`
       :`<div class="btn off"><span class="ic" aria-hidden="true">⌂</span><span class="tx"><strong>${esc(t.book)}</strong></span><span class="soon">${esc(t.soon)}</span></div>`}</section>`;
   }).join("");
@@ -627,7 +631,7 @@ function tick(){
 }
 document.addEventListener("click",e=>{
 const c=e.target.closest("[data-copy]");
-  if(c&&navigator.clipboard){navigator.clipboard.writeText(c.dataset.copy).then(()=>{c.textContent=T[lang].copied;setTimeout(()=>c.textContent=T[lang].copy,1600)}).catch(()=>{});}
+  if(c&&navigator.clipboard){navigator.clipboard.writeText(c.dataset.copy).then(()=>{const l=c.querySelector(".cp")||c;l.textContent=T[lang].copied;c.classList.add("ok");setTimeout(()=>{l.textContent=T[lang].copy;c.classList.remove("ok")},1600)}).catch(()=>{});}
 });
 render();setInterval(tick,1000);
 if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
